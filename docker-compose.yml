@@ -1,0 +1,15 @@
+# Optional: run API only (frontend deploys separately on Vercel)
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: smart-leads-api
+    restart: unless-stopped
+    ports:
+      - '5001:5001'
+    env_file:
+      - ./server/.env
+    environment:
+      NODE_ENV: production
+      CLIENT_URL: http://localhost:5173
